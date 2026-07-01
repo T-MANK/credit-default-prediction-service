@@ -216,3 +216,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Данные проекта
+data/*.csv
+data/*.xls
+data/*.xlsx
+
+# Обученные модели
+models/*.pkl
+models/*.joblib
+
+# Логи
+logs/
+*.log

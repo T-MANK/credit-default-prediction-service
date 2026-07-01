@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # Основной ML-сервис
+  credit-default-predictor:
+    build: .
+    container_name: credit-predictor-api
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - PYTHONPATH=/app
+    volumes:
+      - ./models:/app/models
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - ml-network
+
+  # Nginx как reverse proxy (опционально)
+  nginx:
+    image: nginx:alpine
+    container_name: credit-predictor-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./config/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - credit-default-predictor
+    networks:
+      - ml-network
+    restart: unless-stopped
+
+networks:
+  ml-network:
+    driver: bridge  
